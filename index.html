@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For My Chotu Don ❤️</title>
+
+<style>
+body{
+  margin:0;
+  padding:0;
+  text-align:center;
+  font-family:Arial, sans-serif;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  overflow:hidden;
+  color:white;
+}
+
+h1{
+  font-size:50px;
+  margin-top:120px;
+}
+
+p{
+  font-size:22px;
+  padding:0 20px;
+}
+
+button{
+  font-size:22px;
+  padding:12px 30px;
+  margin:20px;
+  border-radius:30px;
+  border:none;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.yes{
+  background:white;
+  color:#ff4d6d;
+  box-shadow:0 0 20px #ff4d6d;
+}
+
+.yes:hover{
+  transform:scale(1.2);
+}
+
+.no{
+  background:#333;
+  color:white;
+  position:absolute;
+}
+
+.heart{
+  position:absolute;
+  animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(100vh);opacity:1;}
+  100%{transform:translateY(-10vh);opacity:0;}
+}
+
+.firework{
+  position:absolute;
+  font-size:30px;
+  animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+  0%{transform:scale(1);}
+  100%{transform:scale(3);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<h1>My Chotu Don ❤️</h1>
+
+<p>
+You are my peace, my strength,  
+my favorite notification,  
+my forever person.  
+<br><br>
+So tell me…
+</p>
+
+<h1>Will You Be My Valentine? 💖</h1>
+
+<button class="yes" onclick="celebrate()">Yes ❤️</button>
+<button class="no" onmouseover="moveNo(this)">No 💔</button>
+
+<script>
+let noSize = 22;
+
+function moveNo(btn){
+  btn.style.left = Math.random()*80+"vw";
+  btn.style.top = Math.random()*80+"vh";
+  noSize -= 2;
+  btn.style.fontSize = noSize+"px";
+}
+
+function celebrate(){
+  document.body.innerHTML = `
+  <h1 style='margin-top:200px; font-size:55px;'>
+  I Love You So Much, Chotu Don ❤️<br><br>
+  You Just Made Me The Happiest Man Alive 💍💕
+  </h1>
+  `;
+  fireworks();
+}
+
+function fireworks(){
+  for(let i=0;i<20;i++){
+    const fw=document.createElement("div");
+    fw.classList.add("firework");
+    fw.innerHTML="🎆";
+    fw.style.left=Math.random()*100+"vw";
+    fw.style.top=Math.random()*80+"vh";
+    document.body.appendChild(fw);
+    setTimeout(()=>fw.remove(),1000);
+  }
+}
+
+setInterval(()=>{
+  const heart=document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(Math.random()*20+20)+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+},500);
+</script>
+
+</body>
+</html>
